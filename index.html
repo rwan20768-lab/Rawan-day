@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف | روان — 01.01.2027</title>
+
+  <!-- خطوط عربية وإنجليزية فاخرة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#EDE7DF',
+            parchmentDark: '#DFD6CA',
+            mochaDeep: '#2A221D',
+            mochaTaupe: '#473B33',
+            mochaWarm: '#65554A',
+            ivoryCream: '#F7F3EC',
+            champagneSoft: '#DFD5C5',
+            inkCharcoal: '#3B3530',
+            inkMuted: '#6D645C',
+            roseDust: '#B68A8E'
+          },
+          fontFamily: {
+            scriptEn: ['"Great Vibes"', 'cursive'],
+            serifEn: ['"Cormorant Garamond"', 'serif'],
+            calligraphyAr: ['"Aref Ruqaa"', '"Amiri"', 'serif'],
+            serifAr: ['"Amiri"', 'serif'],
+            sansAr: ['"Tajawal"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ملمس الورق العاجي الفاخر */
+    .paper-texture {
+      background-color: #EDE7DF;
+      background-image:
+        radial-gradient(rgba(120, 106, 90, 0.08) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(255, 255, 255, 0.65) 0.8px, #EAE3DA 0.8px),
+        linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(214,203,189,0.22) 100%);
+      background-size: 18px 18px, 24px 24px, 100% 100%;
+    }
+
+    /* خلفية القاعة الدافئة (Mocha Taupe Ballroom) */
+    .ballroom-backdrop {
+      background:
+        radial-gradient(circle at 68% 18%, rgba(235, 217, 194, 0.24) 0%, rgba(120, 99, 82, 0.14) 36%, transparent 65%),
+        radial-gradient(circle at 22% 45%, rgba(165, 138, 118, 0.18) 0%, transparent 55%),
+        linear-gradient(180deg, #4B3E35 0%, #372D26 48%, #261E19 100%);
+    }
+
+    @keyframes pulsePrompt {
+      0%, 100% { opacity: 0.75; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    @keyframes shimmerChandelier {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+
+    .animate-prompt {
+      animation: pulsePrompt 2.6s ease-in-out infinite;
+    }
+
+    .animate-chandelier {
+      animation: shimmerChandelier 5s ease-in-out infinite;
+    }
+
+    /* حركة الظرف ثلاثية الأبعاد */
+    .envelope-perspective {
+      perspective: 1400px;
+    }
+
+    .envelope-box {
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .scalloped-flap {
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s step-end;
+    }
+
+    .envelope-box.is-open .scalloped-flap {
+      transform: rotateX(180deg);
+      z-index: 5;
+    }
+
+    .rising-card {
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.6s ease 0.2s;
+    }
+
+    .envelope-box.is-open .rising-card {
+      transform: translateY(-78px);
+      opacity: 1;
+    }
+
+    /* ملمس قماش الظرف المنقوش */
+    .embossed-envelope-body {
+      background-color: #EFECE5;
+      background-image:
+        radial-gradient(rgba(155, 143, 126, 0.16) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(255, 255, 255, 0.75) 0.75px, #EAE5DC 0.75px);
+      background-size: 10px 10px;
+      background-position: 0 0, 5px 5px;
+    }
+
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E5DDD2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A99B8C;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-inkCharcoal font-sansAr antialiased selection:bg-mochaTaupe/20 selection:text-mochaDeep overflow-x-hidden">
+
+  <!-- زر علوي أنيق لإعادة إغلاق الظرف -->
+  <nav class="fixed top-3 left-3 z-40 flex items-center" aria-label="أدوات الدعوة">
+    <button
+      id="toggleEnvelopeBtn"
+      type="button"
+      class="bg-black/35 hover:bg-black/55 text-ivoryCream backdrop-blur-md border border-white/25 text-xs px-3 py-1.5 rounded-full transition cursor-pointer shadow-sm"
+    >
+      إغلاق الظرف
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- القسم 1: واجهة الظرف الفاخرة (Save The Date)                          -->
+  <!-- ===================================================================== -->
+  <section
+    id="sectionEnvelope"
+    class="relative min-h-screen w-full ballroom-backdrop flex flex-col items-center justify-between py-10 px-4 overflow-hidden select-none"
+  >
+    <!-- رسم معماري ضبابي للقاعة والستائر والثريا الكريستالية في الخلفية -->
+    <svg
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-45"
+      viewBox="0 0 800 1200"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <radialGradient id="chandelierGlow" cx="68%" cy="18%" r="42%">
+          <stop offset="0%" stop-color="#FFF5E4" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#D4BFA8" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#2A221D" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="drapeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8A7666" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#2E251F" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      <!-- هالة إضاءة الثريا -->
+      <rect width="800" height="1200" fill="url(#chandelierGlow)" />
+
+      <!-- ستائر سقفية متموجة ناعمة -->
+      <path d="M-20,0 Q180,170 420,90 T830,140 L830,0 Z" fill="url(#drapeGrad)" />
+      <path d="M-20,60 Q220,230 480,140 T830,200 L830,0 Z" fill="url(#drapeGrad)" opacity="0.7" />
+
+      <!-- ثريا كريستالية طويلة متدلية على اليمين -->
+      <g class="animate-chandelier" stroke="#EFE6DA" stroke-opacity="0.52" fill="none">
+        <ellipse cx="565" cy="95" rx="95" ry="18" stroke-width="1.5" />
+        <ellipse cx="565" cy="145" rx="78" ry="15" stroke-width="1.2" />
+        <ellipse cx="565" cy="195" rx="60" ry="12" stroke-width="1.2" />
+        <ellipse cx="565" cy="245" rx="44" ry="10" stroke-width="1" />
+        <g stroke-width="1">
+          <line x1="475" y1="95" x2="475" y2="335" />
+          <line x1="490" y1="102" x2="490" y2="365" />
+          <line x1="505" y1="107" x2="505" y2="395" />
+          <line x1="520" y1="110" x2="520" y2="420" />
+          <line x1="535" y1="112" x2="535" y2="445" />
+          <line x1="550" y1="113" x2="550" y2="465" />
+          <line x1="565" y1="114" x2="565" y2="480" />
+          <line x1="580" y1="113" x2="580" y2="465" />
+          <line x1="595" y1="112" x2="595" y2="445" />
+          <line x1="610" y1="110" x2="610" y2="420" />
+          <line x1="625" y1="107" x2="625" y2="395" />
+          <line x1="640" y1="102" x2="640" y2="365" />
+          <line x1="655" y1="95" x2="655" y2="335" />
+        </g>
+      </g>
+
+      <!-- أقواس معمارية كلاسيكية في الخلفية السفلية -->
+      <g stroke="#D9CBB8" stroke-opacity="0.18" stroke-width="2" fill="none">
+        <path d="M90,1150 L90,740 A110,120 0 0,1 310,740 L310,1150" />
+        <path d="M330,1150 L330,720 A110,120 0 0,1 550,720 L550,1150" />
+        <path d="M570,1150 L570,740 A110,120 0 0,1 790,740 L790,1150" />
+      </g>
+    </svg>
+
+    <!-- تدرج علوي وسفلي لزيادة وضوح النصوص -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/50 pointer-events-none"></div>
+
+    <!-- رأس الواجهة: المونوجرام العاجي 'ر' + اسم العروس RAWAN + التاريخ -->
+    <header class="relative z-10 flex flex-col items-center text-center mt-8 sm:mt-10">
+      <!-- شعار خطي عمودي انسيابي باللون العاجي لحرف (ر) -->
+      <svg class="w-16 h-24 sm:w-20 sm:h-28 text-ivoryCream drop-shadow-md mb-2" viewBox="0 0 100 150" fill="none">
+        <path
+          d="M52 24 C45 35, 58 44, 49 54 C42 62, 62 72, 54 90 C48 104, 34 118, 22 126 C35 123, 52 112, 60 95 C67 79, 49 67, 56 56 C62 47, 52 36, 56 26 Z"
+          fill="currentColor"
+          fill-opacity="0.95"
+        />
+        <path
+          d="M47 16 C51 12, 57 12, 59 17 C55 18, 50 18, 47 16 Z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <p
+        id="heroBrideNameEn"
+        dir="ltr"
+        class="font-serifEn text-ivoryCream text-lg sm:text-xl tracking-[0.28em] font-medium uppercase drop-shadow"
+      >
+        RAWAN
+      </p>
+      <p
+        id="heroDateNumeric"
+        dir="ltr"
+        class="font-serifEn text-ivoryCream/90 text-sm sm:text-base tracking-[0.35em] mt-1 drop-shadow"
+      >
+        01 . 01 . 2027
+      </p>
+    </header>
+
+    <!-- منتصف الواجهة: الظرف العاجي المنقوش + الختم الشمعي + Save The Date -->
+    <div class="relative z-10 w-full max-w-sm sm:max-w-md my-auto py-6 flex flex-col items-center envelope-perspective">
+      <div
+        id="envelopeCardTrigger"
+        role="button"
+        tabindex="0"
+        aria-label="اضغط لفتح الدعوة"
+        class="envelope-box relative w-full aspect-[1.45/1] cursor-pointer group focus:outline-none"
+      >
+        <!-- بطاقة الدعوة الداخلية التي ترتفع عند فتح الظرف -->
+        <div
+          class="rising-card opacity-95 absolute inset-x-4 top-3 bottom-3 rounded-lg bg-ivoryCream border border-champagneSoft shadow-xl flex flex-col items-center justify-center p-4 text-center z-10"
+        >
+          <p class="font-scriptEn text-2xl text-mochaTaupe">My Wedding</p>
+          <p id="miniEnvelopeBrideName" class="font-calligraphyAr text-xl text-inkCharcoal mt-1">روان</p>
+          <p class="font-serifEn text-xs tracking-[0.25em] text-inkMuted mt-1">01 . 01 . 2027</p>
+        </div>
+
+        <!-- جسم الظرف العاجي المحبب -->
+        <div
+          class="embossed-envelope-body absolute inset-0 rounded-[4px] shadow-[0_24px_50px_rgba(0,0,0,0.55)] border border-[#D8D0C3] overflow-hidden z-20"
+        >
+          <svg class="w-full h-full" viewBox="0 0 440 300" preserveAspectRatio="none">
+            <polygon points="0,0 220,165 0,300" fill="#E6E0D5" fill-opacity="0.65" />
+            <polygon points="440,0 220,165 440,300" fill="#DFD8CC" fill-opacity="0.7" />
+            <polygon points="0,300 220,145 440,300" fill="#ECE6DC" />
+            <line x1="0" y1="300" x2="220" y2="145" stroke="#CFC6B7" stroke-width="1.2" />
+            <line x1="440" y1="300" x2="220" y2="145" stroke="#CFC6B7" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <!-- لسان الظرف العلوي ذو الحواف المموجة والنقوش البارزة -->
+        <div class="scalloped-flap absolute inset-x-0 top-0 h-[66%] z-30 drop-shadow-[0_6px_10px_rgba(45,36,28,0.22)]">
+          <svg class="w-full h-full" viewBox="0 0 440 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="flapPaperGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F2EFE8" />
+                <stop offset="65%" stop-color="#E7E1D6" />
+                <stop offset="100%" stop-color="#DCD4C6" />
+              </linearGradient>
+            </defs>
+
+            <!-- شكل لسان الظرف المموج -->
+            <path
+              d="M0,0 L440,0 L440,26
+                 Q418,46 392,50 Q374,72 346,76 Q328,98 300,104 Q282,126 254,134
+                 Q236,162 220,166 Q204,162 186,134
+                 Q158,126 140,104 Q112,98 94,76 Q66,72 48,50 Q22,46 0,26 Z"
+              fill="url(#flapPaperGrad)"
+              stroke="#CFC6B6"
+              stroke-width="1.2"
+            />
+
+            <!-- نقوش بارزة كلاسيكية داخل لسان الظرف -->
+            <g stroke="#C7BEB0" stroke-width="1.35" fill="none" opacity="0.9">
+              <path d="M220,24 C208,42 208,65 220,86 C232,65 232,42 220,24 Z" />
+              <path d="M220,38 C196,46 188,68 205,84" />
+              <path d="M220,38 C244,46 252,68 235,84" />
+              <path d="M185,56 C152,44 128,60 135,82 C142,98 168,94 176,78" />
+              <path d="M132,54 C102,38 74,48 80,68 C85,82 108,80 116,66" />
+              <path d="M82,36 C56,22 32,28 38,44" />
+              <path d="M255,56 C288,44 312,60 305,82 C298,98 272,94 264,78" />
+              <path d="M308,54 C338,38 366,48 360,68 C355,82 332,80 324,66" />
+              <path d="M358,36 C384,22 408,28 402,44" />
+            </g>
+          </svg>
+
+          <!-- الختم الشمعي العاجي المنقوش عند طرف لسان الظرف -->
+          <div
+            class="absolute left-1/2 bottom-[6%] -translate-x-1/2 translate-y-1/3 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#F4F1EA] via-[#E2DBD0] to-[#C8BFB0] shadow-[0_4px_10px_rgba(35,28,22,0.35),inset_0_1px_2px_rgba(255,255,255,0.9)] border-2 border-[#D2C9BA] flex items-center justify-center group-hover:scale-105 transition-transform"
+          >
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#B8AE9E]/80 flex items-center justify-center">
+              <span class="font-calligraphyAr text-xs sm:text-sm text-[#7D7365] tracking-tighter">ر</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- عبارة Save The Date متداخلة على الحافة السفلية للظرف -->
+        <div
+          dir="ltr"
+          class="absolute -bottom-6 sm:-bottom-7 inset-x-0 z-30 flex items-baseline justify-center gap-2 sm:gap-3 pointer-events-none drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)]"
+        >
+          <span class="font-scriptEn text-4xl sm:text-5xl text-ivoryCream">Save</span>
+          <span class="font-serifEn text-lg sm:text-xl text-ivoryCream/95 tracking-widest">The</span>
+          <span class="font-scriptEn text-4xl sm:text-5xl text-ivoryCream">Date</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- زر الدعوة التفاعلي في الأسفل -->
+    <div class="relative z-10 mb-6 sm:mb-8 text-center">
+      <button
+        id="openEnvelopePromptBtn"
+        type="button"
+        class="animate-prompt text-ivoryCream/95 hover:text-white font-serifAr text-lg sm:text-xl tracking-wide px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/25 transition cursor-pointer shadow-md"
+      >
+        اضغط لفتح الدعوة
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- القسم 2: بطاقة الدعوة الورقية الكلاسيكية (My Wedding) للعروس روان فقط -->
+  <!-- ===================================================================== -->
+  <section
+    id="sectionInvitation"
+    class="relative w-full paper-texture py-14 sm:py-20 px-4 sm:px-6 overflow-hidden border-t border-parchmentDark"
+  >
+    <!-- شريط الساتان الحريري المتموج في الأعلى -->
+    <svg
+      aria-hidden="true"
+      class="absolute top-0 inset-x-0 w-full h-44 pointer-events-none select-none opacity-85"
+      viewBox="0 0 800 220"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="silkRibbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D5CEC3" stop-opacity="0.2" />
+          <stop offset="45%" stop-color="#C9C0B3" stop-opacity="0.7" />
+          <stop offset="70%" stop-color="#EFECE6" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#BEB4A5" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+      <path d="M680,-10 C640,95 490,105 385,125 C280,145 195,205 110,175 L125,148 C205,172 280,115 390,98 C495,82 615,72 652,-10 Z" fill="url(#silkRibbon)" />
+    </svg>
+
+    <div class="max-w-xl mx-auto relative z-10">
+      <!-- اسم العروس بالخط العربي في الأعلى -->
+      <div class="text-center mb-8 sm:mb-10">
+        <h1
+          id="cardTopBrideTitle"
+          class="font-calligraphyAr text-4xl sm:text-5xl text-inkCharcoal/85 tracking-wide drop-shadow-2xs"
+        >
+          روان
+        </h1>
+      </div>
+
+      <!-- تخطيط متداخل: وسام التاريخ وزهور الكالا + بطاقة الدانتيل الرئيسية -->
+      <div class="relative flex flex-col items-center">
+
+        <!-- صف علوي متداخل لوسام الدانتيل الدائري وزهور الكالا البيضاء -->
+        <div class="w-full flex items-center justify-end sm:justify-between px-2 sm:px-6 -mb-8 sm:-mb-10 z-20 pointer-events-none">
+          <!-- باقة زهور زنبق الكالا (Calla Lilies) -->
+          <svg class="w-28 h-28 sm:w-36 sm:h-36 text-[#969488] drop-shadow-xs" viewBox="0 0 160 160" fill="none">
+            <path d="M35 145 C52 112, 72 88, 92 68" stroke="#7E8173" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M44 148 C65 120, 88 98, 118 82" stroke="#8C8F80" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M28 140 C42 102, 55 75, 68 48" stroke="#747869" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M68 48 C60 32, 74 20, 82 34 C86 42, 78 52, 68 48 Z" fill="#F6F3EC" stroke="#B7B2A6" stroke-width="1.2" />
+            <path d="M92 68 C88 50, 105 42, 110 56 C112 65, 102 74, 92 68 Z" fill="#F8F5EE" stroke="#B7B2A6" stroke-width="1.2" />
+            <path d="M118 82 C116 65, 134 58, 138 72 C140 81, 128 89, 118 82 Z" fill="#F5F2EA" stroke="#B7B2A6" stroke-width="1.2" />
+          </svg>
+
+          <!-- وسام الدانتيل الدائري (Save The Date 01.01.2027) -->
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full text-[#F7F4EE] drop-shadow-md" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="64" fill="currentColor" stroke="#CFC7BA" stroke-width="1.5" />
+              <circle cx="80" cy="80" r="56" fill="none" stroke="#C5BCAE" stroke-width="1.2" stroke-dasharray="4 3" />
+              <circle cx="80" cy="80" r="49" fill="none" stroke="#D8D0C3" stroke-width="1" />
+            </svg>
+            <div dir="ltr" class="relative z-10 text-center leading-tight">
+              <p class="font-scriptEn text-xl sm:text-2xl text-inkCharcoal">Save The</p>
+              <p class="font-scriptEn text-xl sm:text-2xl text-inkCharcoal -mt-1">Date</p>
+              <p id="laceBadgeDate" class="font-serifEn text-xs sm:text-sm text-inkMuted tracking-wider mt-0.5">01.01.2027</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة الدعوة الرئيسية المحاطة بإطار الدانتيل الفاخر -->
+        <article
+          class="relative w-full max-w-md bg-[#F5F1EA]/95 rounded-2xl p-3 sm:p-4 shadow-[0_14px_35px_rgba(55,46,38,0.12)] border border-[#D4CBBF] z-10"
+        >
+          <!-- إطار دانتيل داخلي مزخرف -->
+          <div class="relative rounded-xl border-[5px] border-double border-[#CFC5B7] p-5 sm:p-7 text-center bg-[#F8F5EF]">
+            <div class="absolute inset-1.5 rounded-lg border border-dashed border-[#C7BDB0] pointer-events-none"></div>
+
+            <!-- عنوان البطاقة -->
+            <p dir="ltr" class="font-scriptEn text-2xl sm:text-3xl text-inkCharcoal/85 mb-3">
+              My Wedding
+            </p>
+
+            <!-- نص الدعوة العربي من العروس فقط -->
+            <p class="font-serifAr text-base sm:text-lg text-inkCharcoal leading-relaxed font-medium">
+              عائلة القُرب، صحبة العمر، وأحباب الروح
+              <br />
+              بكل الحب والود، أدعوكم لحضور حفل زفافي
+            </p>
+
+            <!-- النص الإنجليزي الموازي -->
+            <p
+              dir="ltr"
+              class="font-serifEn text-[10px] sm:text-[11px] tracking-[0.14em] text-inkMuted uppercase leading-relaxed mt-3 mb-4"
+            >
+              TO EVERYONE WHO HOLDS A SPECIAL PLACE IN MY
+              <br />
+              HEART, I WARMLY INVITE YOU TO MY WEDDING.
+            </p>
+
+            <!-- المشيئة واليوم والتاريخ -->
+            <div class="space-y-1 my-4">
+              <p class="font-serifAr text-sm sm:text-base text-inkCharcoal">وذلك بمشيئة الله تعالى</p>
+              <p id="cardDayName" class="font-serifAr text-base sm:text-lg font-bold text-inkCharcoal">يوم الجمعة</p>
+              <p id="cardDateFormatted" dir="ltr" class="font-serifEn text-base sm:text-lg tracking-[0.2em] text-inkCharcoal font-semibold">
+                01 . 01 . 2027
+              </p>
+            </div>
+
+            <!-- عبارة الترحيب -->
+            <p class="font-serifAr text-base sm:text-lg text-inkCharcoal mt-5 mb-4">
+              أنيروا ليلتي بحضوركم
+            </p>
+
+            <!-- توقيع العروس فقط -->
+            <div class="mt-3 pt-2">
+              <p class="font-serifAr text-sm sm:text-base text-inkCharcoal">
+                عروستكم <span id="brideSignatureAr" class="font-bold">روان</span>
+              </p>
+              <p id="brideSignatureEn" dir="ltr" class="font-scriptEn text-2xl sm:text-3xl text-inkCharcoal/85 -mt-0.5">
+                Rawan
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- القسم 3: تفاصيل الليلة (The Details) بخلفية القاعة الداكنة الدافئة    -->
+  <!-- ===================================================================== -->
+  <section
+    id="sectionDetails"
+    class="relative w-full ballroom-backdrop text-ivoryCream py-16 sm:py-24 px-4 sm:px-6 overflow-hidden"
+  >
+    <!-- ثريا كريستالية ناعمة في خلفية قسم التفاصيل -->
+    <svg
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full pointer-events-none opacity-30"
+      viewBox="0 0 800 1000"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <g stroke="#F3EAE0" stroke-opacity="0.5" fill="none">
+        <ellipse cx="570" cy="70" rx="85" ry="15" />
+        <ellipse cx="570" cy="115" rx="68" ry="12" />
+        <line x1="505" y1="70" x2="505" y2="330" />
+        <line x1="525" y1="75" x2="525" y2="365" />
+        <line x1="545" y1="78" x2="545" y2="395" />
+        <line x1="570" y1="80" x2="570" y2="415" />
+        <line x1="595" y1="78" x2="595" y2="395" />
+        <line x1="615" y1="75" x2="615" y2="365" />
+        <line x1="635" y1="70" x2="635" y2="330" />
+      </g>
+    </svg>
+    <div class="absolute inset-0 bg-black/35 pointer-events-none"></div>
+
+    <div class="max-w-lg mx-auto relative z-10">
+      <!-- العنوان الرئيسي للقسم: The Details -->
+      <h2
+        dir="ltr"
+        class="font-scriptEn text-5xl sm:text-6xl text-center text-ivoryCream/95 mb-12 sm:mb-14 drop-shadow"
+      >
+        The Details
+      </h2>
+
+      <!-- الخط الزمني العمودي (بدون وقت الزفة وبدون وقت العشاء) -->
+      <div class="relative">
+        <!-- المحور العمودي الأبيض في المنتصف -->
+        <div
+          aria-hidden="true"
+          class="absolute left-1/2 top-2 bottom-2 -translate-x-1/2 w-[1.5px] bg-ivoryCream/75"
+        >
+          <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+        </div>
+
+        <div class="space-y-8 sm:space-y-10">
+
+          <!-- البند 1 (يمين): موقع القاعة -->
+          <div class="relative grid grid-cols-2 items-center">
+            <div class="pl-6 sm:pl-10 flex flex-col items-center text-center">
+              <svg class="w-9 h-9 text-ivoryCream mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <p id="timelineVenueName" class="font-serifAr text-base sm:text-lg text-ivoryCream font-medium">
+                قاعة العالية بالبكيرية
+              </p>
+            </div>
+            <div></div>
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          </div>
+
+          <!-- البند 2 (يسار): وقت الاستقبال -->
+          <div class="relative grid grid-cols-2 items-center">
+            <div></div>
+            <div class="pr-6 sm:pr-10 flex flex-col items-center text-center">
+              <svg class="w-9 h-9 text-ivoryCream mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" stroke-linecap="round" />
+              </svg>
+              <p class="font-serifAr text-base sm:text-lg text-ivoryCream">وقت الاستقبال</p>
+              <p id="timelineReceptionTime" dir="ltr" class="font-serifEn text-sm sm:text-base tracking-wider text-ivoryCream/90 mt-0.5">
+                7:00 PM
+              </p>
+            </div>
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          </div>
+
+          <!-- البند 3 (يمين): التاريخ واليوم -->
+          <div class="relative grid grid-cols-2 items-center">
+            <div class="pl-6 sm:pl-10 flex flex-col items-center text-center">
+              <svg class="w-9 h-9 text-ivoryCream mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <circle cx="8" cy="13" r="0.8" fill="currentColor" />
+                <circle cx="12" cy="13" r="0.8" fill="currentColor" />
+                <circle cx="16" cy="13" r="0.8" fill="currentColor" />
+                <circle cx="8" cy="17" r="0.8" fill="currentColor" />
+                <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+              </svg>
+              <p id="timelineDateStr" dir="ltr" class="font-serifEn text-sm sm:text-base tracking-wider text-ivoryCream">
+                01.01.2027
+              </p>
+              <p id="timelineDayEn" dir="ltr" class="font-serifEn text-xs sm:text-sm tracking-[0.2em] text-ivoryCream/90 uppercase">
+                FRIDAY
+              </p>
+            </div>
+            <div></div>
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          </div>
+
+          <!-- البند 4 (يسار): يُمنع اصطحاب الأطفال -->
+          <div class="relative grid grid-cols-2 items-center">
+            <div></div>
+            <div class="pr-6 sm:pr-10 flex flex-col items-center text-center">
+              <svg class="w-9 h-9 text-ivoryCream mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="12" cy="13" r="6" />
+                <path d="M9.5 7.5 L12 5 L14.5 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="10" cy="12.5" r="0.7" fill="currentColor" />
+                <circle cx="14" cy="12.5" r="0.7" fill="currentColor" />
+                <path d="M10.5 15 Q12 16.3 13.5 15" stroke-linecap="round" />
+              </svg>
+              <p class="font-serifAr text-sm sm:text-base text-ivoryCream">يُمنع اصطحاب الأطفال</p>
+            </div>
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          </div>
+
+          <!-- البند 5 (يمين): يُمنع التصوير -->
+          <div class="relative grid grid-cols-2 items-center">
+            <div class="pl-6 sm:pl-10 flex flex-col items-center text-center">
+              <svg class="w-9 h-9 text-ivoryCream mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="7" y="3" width="10" height="18" rx="2" />
+                <line x1="4" y1="4" x2="20" y2="20" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <p class="font-serifAr text-sm sm:text-base text-ivoryCream">يُمنع التصوير</p>
+            </div>
+            <div></div>
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-ivoryCream rotate-45"></span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- القسم 4: العدّاد التنازلي + موقع القاعة + رسالة للعروس (See You In)   -->
+  <!-- ===================================================================== -->
+  <section
+    id="sectionLocation"
+    class="relative w-full paper-texture py-14 sm:py-20 px-4 sm:px-6 overflow-hidden border-t border-parchmentDark"
+  >
+    <!-- زخرفة غصن الورود الوردية الكلاسيكية على الحافة اليمنى -->
+    <svg
+      aria-hidden="true"
+      class="absolute top-1/3 right-0 w-36 sm:w-52 h-80 pointer-events-none select-none opacity-85 z-0"
+      viewBox="0 0 220 380"
+      fill="none"
+    >
+      <path d="M215 30 C165 95, 145 175, 175 265 C185 295, 200 330, 215 355" stroke="#8C947E" stroke-width="2" stroke-linecap="round" />
+      <path d="M172 115 C135 105, 105 120, 88 140" stroke="#8C947E" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M162 185 C120 180, 95 198, 78 220" stroke="#8C947E" stroke-width="1.6" stroke-linecap="round" />
+      <ellipse cx="118" cy="112" rx="14" ry="7" transform="rotate(-24 118 112)" fill="#9AA38C" fill-opacity="0.7" />
+      <ellipse cx="102" cy="192" rx="15" ry="7" transform="rotate(-18 102 192)" fill="#9AA38C" fill-opacity="0.7" />
+      <ellipse cx="145" cy="255" rx="14" ry="7" transform="rotate(20 145 255)" fill="#9AA38C" fill-opacity="0.7" />
+      <g>
+        <circle cx="168" cy="95" r="22" fill="#C99A9E" />
+        <circle cx="168" cy="95" r="14" fill="#B57E83" />
+        <circle cx="168" cy="95" r="7" fill="#9A6268" />
+
+        <circle cx="88" cy="142" r="18" fill="#D4AAAE" />
+        <circle cx="88" cy="142" r="11" fill="#BD888D" />
+
+        <circle cx="156" cy="178" r="24" fill="#C49296" />
+        <circle cx="156" cy="178" r="15" fill="#AC757A" />
+        <circle cx="156" cy="178" r="7" fill="#915A60" />
+
+        <circle cx="82" cy="222" r="17" fill="#D6B0B3" />
+        <circle cx="82" cy="222" r="10" fill="#BE8A8F" />
+
+        <circle cx="174" cy="268" r="21" fill="#C8979B" />
+        <circle cx="174" cy="268" r="12" fill="#AE787D" />
+      </g>
+    </svg>
+
+    <div class="max-w-md mx-auto relative z-10 text-center">
+
+      <!-- 1. العدّاد التنازلي (See You In) -->
+      <div class="mb-12">
+        <p dir="ltr" class="font-serifEn text-xl sm:text-2xl text-inkCharcoal tracking-wide mb-3">
+          See You In
+        </p>
+
+        <div dir="ltr" class="inline-flex items-start justify-center gap-2 sm:gap-3 text-inkCharcoal">
+          <div class="flex flex-col items-center">
+            <span id="cdDays" class="font-serifEn text-3xl sm:text-4xl font-medium tracking-wider">020</span>
+            <span class="font-serifEn text-[9px] sm:text-[10px] tracking-[0.2em] text-inkMuted uppercase mt-1">DAYS</span>
+          </div>
+          <span class="font-serifEn text-2xl sm:text-3xl text-inkMuted pt-0.5">:</span>
+          <div class="flex flex-col items-center">
+            <span id="cdHours" class="font-serifEn text-3xl sm:text-4xl font-medium tracking-wider">20</span>
+            <span class="font-serifEn text-[9px] sm:text-[10px] tracking-[0.2em] text-inkMuted uppercase mt-1">HOURS</span>
+          </div>
+          <span class="font-serifEn text-2xl sm:text-3xl text-inkMuted pt-0.5">:</span>
+          <div class="flex flex-col items-center">
+            <span id="cdMinutes" class="font-serifEn text-3xl sm:text-4xl font-medium tracking-wider">32</span>
+            <span class="font-serifEn text-[9px] sm:text-[10px] tracking-[0.2em] text-inkMuted uppercase mt-1">MINUTES</span>
+          </div>
+          <span class="font-serifEn text-2xl sm:text-3xl text-inkMuted pt-0.5">:</span>
+          <div class="flex flex-col items-center">
+            <span id="cdSeconds" class="font-serifEn text-3xl sm:text-4xl font-medium tracking-wider">55</span>
+            <span class="font-serifEn text-[9px] sm:text-[10px] tracking-[0.2em] text-inkMuted uppercase mt-1">SECONDS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. موقع القاعة + رسم الثريا الكلاسيكي + زر الانتقال للموقع -->
+      <div class="mb-12">
+        <h2 class="font-serifAr text-2xl sm:text-3xl text-inkCharcoal font-bold mb-3">
+          موقع القاعة
+        </h2>
+
+        <!-- رسم خطي لثريا كلاسيكية فاخرة في المنتصف -->
+        <div class="flex justify-center my-2">
+          <svg class="w-40 h-44 sm:w-44 sm:h-48 text-inkCharcoal/80" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="1.2">
+            <line x1="100" y1="8" x2="100" y2="42" stroke-dasharray="3 2" />
+            <circle cx="100" cy="14" r="4" />
+            <path d="M84 42 H116 L108 56 H92 Z" />
+            <ellipse cx="100" cy="74" rx="10" ry="14" />
+            <ellipse cx="100" cy="108" rx="13" ry="18" />
+            <ellipse cx="100" cy="144" rx="11" ry="14" />
+            <circle cx="100" cy="174" r="7" />
+            <path d="M100 181 L96 196 L100 204 L104 196 Z" />
+
+            <path d="M90 78 C64 76, 52 94, 44 82" />
+            <path d="M110 78 C136 76, 148 94, 156 82" />
+            <rect x="40" y="68" width="6" height="14" rx="1" />
+            <rect x="154" y="68" width="6" height="14" rx="1" />
+            <path d="M43 60 C41 64, 45 64, 43 60 Z" />
+            <path d="M157 60 C155 64, 159 64, 157 60 Z" />
+
+            <path d="M88 122 C54 126, 36 144, 24 124" />
+            <path d="M112 122 C146 126, 164 144, 176 124" />
+            <path d="M90 132 C68 144, 62 154, 56 138" />
+            <path d="M110 132 C132 144, 138 154, 144 138" />
+
+            <rect x="21" y="108" width="6" height="16" rx="1" />
+            <rect x="173" y="108" width="6" height="16" rx="1" />
+            <rect x="53" y="122" width="6" height="16" rx="1" />
+            <rect x="141" y="122" width="6" height="16" rx="1" />
+
+            <path d="M44 84 L41 96 L44 102 L47 96 Z" />
+            <path d="M156 84 L153 96 L156 102 L159 96 Z" />
+            <path d="M24 126 L21 140 L24 146 L27 140 Z" />
+            <path d="M176 126 L173 140 L176 146 L179 140 Z" />
+            <path d="M56 140 L53 154 L56 160 L59 154 Z" />
+            <path d="M144 140 L141 154 L144 160 L147 154 Z" />
+          </svg>
+        </div>
+
+        <!-- زر الانتقال إلى موقع قاعة العالية بالبكيرية -->
+        <a
+          id="venueMapLink"
+          href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A%D8%A9+%D8%A7%D9%84%D8%A8%D9%83%D9%8A%D8%B1%D9%8A%D8%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#EAE2D6]/90 hover:bg-[#E1D6C7] text-inkCharcoal font-serifAr text-base sm:text-lg border-2 border-[#B8AC9B] shadow-[inset_0_0_0_3px_#F6F2EC,0_4px_12px_rgba(60,50,40,0.08)] transition duration-200"
+        >
+          انقر هنا للانتقال إلى موقع القاعة
+        </a>
+      </div>
+
+      <!-- تذييل أنيق باسم العروس فقط -->
+      <footer class="mt-14 pt-6 border-t border-[#D6CCC0] text-center text-sm text-inkMuted font-serifAr tracking-wide">
+        روان
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      // عناصر التحكم في فتح وإغلاق الظرف
+      const envelopeCardTrigger = document.getElementById('envelopeCardTrigger');
+      const openEnvelopePromptBtn = document.getElementById('openEnvelopePromptBtn');
+      const toggleEnvelopeBtn = document.getElementById('toggleEnvelopeBtn');
+      const sectionInvitation = document.getElementById('sectionInvitation');
+      const sectionEnvelope = document.getElementById('sectionEnvelope');
+
+      let isEnvelopeOpen = false;
+
+      // دالة فتح الظرف والانتقال الانسيابي إلى بطاقة الدعوة
+      function openEnvelopeAndScroll() {
+        if (!isEnvelopeOpen) {
+          isEnvelopeOpen = true;
+          envelopeCardTrigger.classList.add('is-open');
+          setTimeout(() => {
+            sectionInvitation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 850);
+        } else {
+          sectionInvitation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      envelopeCardTrigger.addEventListener('click', openEnvelopeAndScroll);
+      envelopeCardTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelopeAndScroll();
+        }
+      });
+      openEnvelopePromptBtn.addEventListener('click', openEnvelopeAndScroll);
+
+      toggleEnvelopeBtn.addEventListener('click', () => {
+        isEnvelopeOpen = false;
+        envelopeCardTrigger.classList.remove('is-open');
+        sectionEnvelope.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // ===================================================================
+      // العدّاد التنازلي المباشر ليوم الجمعة 01.01.2027 الساعة 7:00 مساءً
+      // ===================================================================
+      const TARGET_TIMESTAMP = new Date('2027-01-01T19:00:00+03:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, TARGET_TIMESTAMP - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(3, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
